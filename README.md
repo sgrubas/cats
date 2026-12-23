@@ -3,7 +3,6 @@
 
 CATS is a signal processing technique and framework for detecting and denoising sparse signals in the time-frequency domain. 
 Particularly, very useful for processing earthquakes. 
-This work is still in progress, and the package is under active development. 
 The method is described in [Grubas and van der Baan (2027)](https://doi.org/10.1190/geo-2025-1085).
 
 ## Key features of CATS

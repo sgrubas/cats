@@ -35,7 +35,7 @@ repository = "https://github.com/sgrubas/cats"
 [project.optional-dependencies]
 sparse = ["pylops", "ssqueezepy==0.6.6"]   # cats.misc.sparse_gabor
 deep = ["seisbench"]                         # cats.misc.deep_models
-jup = ["jupyterlab==4.2.5"]
+jup = ["jupyterlab>=4.6.4"]
 dev = ["pytest", "colorednoise==2.2.0", "ssqueezepy==0.6.6", "pywavelets"]   # the parity tests
 
 [tool.setuptools.dynamic]

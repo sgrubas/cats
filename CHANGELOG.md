@@ -56,6 +56,7 @@ Pretuned models on the sample data (3 components, 10 stations, 70 000 samples; t
 - A cluster must reach both `cluster_size_f_Hz` and `cluster_size_f_octaves`; the octaves replaced the hertz before. For a minimum in octaves alone set `cluster_size_f_Hz=0` (a negative value is refused). The CWT denoiser uses the octaves alone, and the pretuned models are not affected.
 - `TopoPhaseSeparator` is now two classes, `TopoPhaseSeparator1D` and `TopoPhaseSeparator2D`. `dt_sec` and `on_distribution_name` are required by all separators.
 - `BandpassDenoiser` requires `dt_sec`.
+- The `jup` extra installs JupyterLab 4.6.4 or later. It pinned version 4.2.5, which has known vulnerabilities.
 - Removed: the interactive plots (`interactive=True` of `plot` and `plot_traces`, and the manual picking with `allow_picking=True`). To zoom, open `result.figure()` in a matplotlib window: the spectrograms are redrawn at full detail (`decimate=False` keeps every sample of the traces as well).
 - Removed: `cats.misc.new_picker`, and functions that nothing in the package used, among them `Associate` and `PickFeatures` of `cats.core.association` and `BEDATE` of `cats.core.date`.
 - The code is organised in packages by stage (`cats.stages`, `cats.tf`, `cats.io`, `cats.plotting`, `cats.common`, `cats.baselines`). The old import paths (`cats.core.*`, `cats.misc.*`, `cats.baseclass`) still work.
