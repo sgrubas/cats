@@ -281,6 +281,7 @@ def test_figure_draws_the_same_panels(results):
             images = [ax for ax in panels if ax.images or ax.collections]
             assert len(images) == len(layout.traverse(lambda el: el, [hv.Image, hv.QuadMesh]))
             assert panels[0].get_title().startswith("0.")  # centred titles
+            assert not any("  " in ax.get_title() for ax in panels)
             if scale == "log":
                 labels = [t.get_text() for t in panels[1].get_yticklabels()]
                 assert "$10^{1}$" in labels  # powers of 10 on the log2 grid

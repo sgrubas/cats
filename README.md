@@ -1,5 +1,5 @@
 # Cluster Analysis of Trimmed Spectrograms (CATS)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15627707.svg)](https://zenodo.org/doi/10.5281/zenodo.15627707)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.13830300.svg)](https://zenodo.org/doi/10.5281/zenodo.13830300)
 
 CATS is a signal processing technique and framework for detecting and denoising sparse signals in the time-frequency domain. 
 Particularly, very useful for processing earthquakes. 
@@ -52,18 +52,24 @@ detector.describe()                                                    # the par
 - [Autotuning CATS denoising with Optuna](https://github.com/sgrubas/cats/blob/main/tutorials/DenoisingAutotuner.ipynb)
 
 # Demos:
-## Signal detection with CATSDetector 
+All figures show the same record of the sample data with noise added (white noise and a 50 Hz line).
+
+## Signal detection with CATSDetector
 <img src="https://github.com/sgrubas/cats/blob/main/figures/DemoDetection_CATS.png" width="500"/>
 
-## Signal denoising with CATSDenoiser and CATSDenoiserCWT
-<img src="https://github.com/sgrubas/cats/blob/main/figures/DemoDenoising_CATS.png" width="400"/><img src="https://github.com/sgrubas/cats/blob/main/figures/DemoDenoising_CATS_CWT.png" width="400"/>
+## Signal denoising with CATSDenoiser, CATSDenoiserCWT and CATSDenoiserMODWT
+| `CATSDenoiser` (STFT) | `CATSDenoiserCWT` (CWT) |
+|:---:|:---:|
+| <img src="https://github.com/sgrubas/cats/blob/main/figures/DemoDenoising_CATS.png" width="400"/> | <img src="https://github.com/sgrubas/cats/blob/main/figures/DemoDenoising_CATS_CWT.png" width="400"/> |
+| **`CATSDenoiserMODWT` (MODWT)** | |
+| <img src="https://github.com/sgrubas/cats/blob/main/figures/DemoDenoising_CATS_MODWT.png" width="400"/> | |
 
 # Citation
 If you find CATS useful for your research, please cite our article:
 
 > Grubas, S., and M. van der Baan, 2027, Detection of seismic events via cluster analysis of trimmed spectrograms: Geophysics, **92**(1), L1–L12, [doi:10.1190/geo-2025-1085](https://doi.org/10.1190/geo-2025-1085).
 
-To cite the software itself, use its Zenodo record, [doi:10.5281/zenodo.15627707](https://doi.org/10.5281/zenodo.15627707). [CITATION.bib](https://github.com/sgrubas/cats/blob/main/CITATION.bib) has both entries.
+To cite the software itself, use its Zenodo record (this DOI covers all versions), [doi:10.5281/zenodo.13830300](https://doi.org/10.5281/zenodo.13830300). [CITATION.bib](https://github.com/sgrubas/cats/blob/main/CITATION.bib) has both entries.
 
 # Authors
 - Serafim Grubas

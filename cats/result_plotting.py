@@ -142,11 +142,11 @@ class ResultPlotting:
         PSD_vdim = hv.Dimension('Spectrogram')
         trim_mask = r'\cdot T(t,f)'
         cluster_mask = r'\cdot \tilde\mathcal{A}(t,f)'
-        label_func = lambda name, var, mask: f'{name} spectrogram: $' f'|{var}(t,f)| {mask}$'
+        label_func = lambda name, var, mask: f'{name}spectrogram: $' f'|{var}(t,f)| {mask}$'
         if SNR_spectrograms:
             TS = SNR * T
-            label_trimmed = label_func('SNR', 'SNR', trim_mask)
-            label_clustered = label_func('SNR', 'SNR', cluster_mask)
+            label_trimmed = label_func('SNR ', 'SNR', trim_mask)
+            label_clustered = label_func('SNR ', 'SNR', cluster_mask)
             TS_vdim = hv.Dimension('SNR')
         else:
             TS = PSD * T

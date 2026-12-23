@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+- The demo figures of the README are drawn with the plot layout of 0.4.0, and `CATSDenoiserMODWT` has one too. All of them show the same record of the sample data with noise added.
+- The README and `CITATION.bib` cite the software by the Zenodo DOI that covers all versions.
+- The titles of the trimmed and the clustered spectrogram in the plots no longer have a double space. The rest of the code is the one of 0.4.0.
+
 ## 0.4.0
 
 ### Fixed
