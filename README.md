@@ -63,5 +63,5 @@ detector.describe()                                                    # the par
 If you find CATS useful for your research, please cite the repository ([CITATION.bib](https://github.com/sgrubas/cats/blob/main/CITATION.bib)).
 
 # Authors
-- Serafim Grubas (serafimgrubas@gmail.com, grubas@ualberta.ca)
+- Serafim Grubas
 - Mirko van der Baan
