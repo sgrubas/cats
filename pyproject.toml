@@ -12,7 +12,7 @@ dynamic = ["dependencies", "version"]
 requires-python = ">=3.11"
 
 authors = [
-    { name = "Serafim Grubas", email = "serafimgrubas@gmail.com" }
+    { name = "Serafim Grubas" }
 ]
 
 keywords = ["Seismology", "Signal processing", "Detection", "Denoising", "Noise estimation",
