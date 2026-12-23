@@ -4,7 +4,7 @@
 CATS is a signal processing technique and framework for detecting and denoising sparse signals in the time-frequency domain. 
 Particularly, very useful for processing earthquakes. 
 This work is still in progress, and the package is under active development. 
-Soon, here will be links to our papers/preprints.
+The method is described in [Grubas and van der Baan (2027)](https://doi.org/10.1190/geo-2025-1085).
 
 ## Key features of CATS
 - **Versatile**. Any sparse signals in the time-frequency domain can be localized by CATS.
@@ -60,7 +60,11 @@ detector.describe()                                                    # the par
 <img src="https://github.com/sgrubas/cats/blob/main/figures/DemoDenoising_CATS.png" width="400"/><img src="https://github.com/sgrubas/cats/blob/main/figures/DemoDenoising_CATS_CWT.png" width="400"/>
 
 # Citation
-If you find CATS useful for your research, please cite the repository ([CITATION.bib](https://github.com/sgrubas/cats/blob/main/CITATION.bib)).
+If you find CATS useful for your research, please cite our article:
+
+> Grubas, S., and M. van der Baan, 2027, Detection of seismic events via cluster analysis of trimmed spectrograms: Geophysics, **92**(1), L1–L12, [doi:10.1190/geo-2025-1085](https://doi.org/10.1190/geo-2025-1085).
+
+To cite the software itself, use its Zenodo record, [doi:10.5281/zenodo.15627707](https://doi.org/10.5281/zenodo.15627707). [CITATION.bib](https://github.com/sgrubas/cats/blob/main/CITATION.bib) has both entries.
 
 # Authors
 - Serafim Grubas
