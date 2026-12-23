@@ -1,3 +1,5 @@
+"""Norm-based error and accuracy measures between signals (`error_linalg_norm`, `accuracy_exp_linalg_norm`)."""
+
 import numpy as np
 import re
 from functools import partial
@@ -32,7 +34,7 @@ def error_linalg_norm(y_true, y_pred, relative=True, metric_ord=2, axis=-1):
     err = np.linalg.norm(y_true - y_pred, ord=metric_ord, axis=axis)
     if relative:
         err /= np.linalg.norm(y_true, ord=metric_ord, axis=axis)
-    return err.mean()
+    return np.nanmean(err)
 
 
 def accuracy_exp_linalg_norm(y_true, y_pred, relative=True, metric_ord=2, axis=-1):
@@ -41,11 +43,6 @@ def accuracy_exp_linalg_norm(y_true, y_pred, relative=True, metric_ord=2, axis=-
 
 
 def find_word_starting_with(text, startwith, case_insensitive=True):
-    if case_insensitive:
-        letters = map(lambda x: x.lower() + x.upper(), startwith)
-    else:
-        letters = startwith
-    letters = r''.join(map(lambda x: r"[{0}]".format(x), letters))
-    pattern = r"-?\b{0}\S*\b".format(letters)
-
-    return re.findall(pattern, text)
+    """The words of `text` that start with `startwith` (an optional leading minus kept)."""
+    pattern = r"-?\b" + re.escape(startwith) + r"\S*\b"
+    return re.findall(pattern, text, flags=re.IGNORECASE if case_insensitive else 0)

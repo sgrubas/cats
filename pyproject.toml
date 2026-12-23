@@ -1,44 +1,58 @@
 [build-system]
-requires = ["setuptools>=70.0.0", "wheel"]
+requires = ["setuptools>=77.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cats"
 description = "CATS: Cluster Analysis of Trimmed Spectrograms"
-
-license = {file = "LICENSE.md"}
+license = "MIT"  # PEP 639; a "License ::" classifier next to it is refused by setuptools 77+
+license-files = ["LICENSE.md"]
 readme = "README.md"
 dynamic = ["dependencies", "version"]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 
 authors = [
     { name = "Serafim Grubas", email = "serafimgrubas@gmail.com" }
 ]
 
-keywords = ["Signal processing", "Detection", "Denoising", "Noise estimation",
+keywords = ["Seismology", "Signal processing", "Detection", "Denoising", "Noise estimation",
             "Clustering", "Signal recognition", "Signal classification",
-            "Spectrogram", "Time-Frequency", "Sparse", "Earthquake", "Voice"]
+            "Spectrogram", "Time-Frequency", "Sparse", "Earthquake"]
 classifiers = [
-    "Development Status :: Beta",
-    "Intended Audience :: Geophysics",
-    "Programming Language :: Python",
-    "Topic :: Scientific/Engineering"
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
 ]
-
-[tool.setuptools.dynamic]
-dependencies = {file = ["requirements.txt"]}
-version = {attr = "cats.__version__"}
 
 [project.urls]
 homepage = "https://github.com/sgrubas/cats"
 repository = "https://github.com/sgrubas/cats"
 
+[project.optional-dependencies]
+sparse = ["pylops", "ssqueezepy==0.6.6"]   # cats.misc.sparse_gabor
+deep = ["seisbench"]                         # cats.misc.deep_models
+jup = ["jupyterlab==4.2.5"]
+dev = ["pytest", "colorednoise==2.2.0", "ssqueezepy==0.6.6", "pywavelets"]   # the parity tests
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+version = {attr = "cats._version.__version__"}  # a literal: setuptools reads it without importing the package
+
 [tool.setuptools.packages.find]
 include = ["cats*"]
 
 [tool.setuptools.package-data]
-"cats" = ["data/*.zip",
-          "data/pretuned/*.pickle"]
+"cats" = ["data/*.zip", "data/pretuned/*.json"]
 
-[project.optional-dependencies]
-jup = ["jupyterlab==4.2.5"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "regression: the pipelines against the stored references in tests/reference (tests/README.md)",
+    "parity: equality with a library the code replaced (ssqueezepy, colorednoise, PyWavelets); skips without it",
+    "measured: numbers that depend on the machine (memory bands, timings); run locally",
+    "accuracy: detection and denoising scores against the ground truth of a synthetic stream (benchmarks/accuracy)",
+]

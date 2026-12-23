@@ -1,13 +1,21 @@
-from pydantic import BaseModel, Field
+"""Synthetic augmentation of traces for tuning (`TraceAugmenter`) and the Optuna callbacks."""
+
+from pydantic import BaseModel, Field, PrivateAttr
 from typing import Any, Union, List, Dict, Callable
 import numpy as np
-import colorednoise as cn
+from cats.common.noise import powerlaw_psd_gaussian
 from itertools import product
-from tqdm.notebook import tqdm
+from cats.common.progress import tqdm
 import gc
 
 
 class TraceAugmenter(BaseModel):
+    """Yields `(data_in, data_out, attributes)` for every trace: the trace plus random noise of every level and
+    colour (`random_noise_levels` times `reference_level`, power-law colours through `common.noise`, repeated
+    `random_noise_repeats` times) and plus every reference noise at every level, traces dropped at
+    `trace_dropout_rate`. `rng` is a seed, a `numpy.random.Generator` or a `RandomState`: the same value gives
+    the same augmented data; None draws a fresh
+    generator. `len(augmenter)` is the number of yields."""
     traces: List[Any]
     reference_outputs: Union[List[Any], None] = None
     attributes: Union[List[Dict], None] = None
@@ -25,9 +33,13 @@ class TraceAugmenter(BaseModel):
     # shuffle_axis: Union[int, None] = None
     progress_bar: bool = False
     callbacks: List[Callable] = []
+    rng: Any = None
+    _rng: Any = PrivateAttr(default=None)
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        self._rng = self.rng if isinstance(self.rng, (np.random.Generator, np.random.RandomState)) \
+            else np.random.default_rng(self.rng)
 
         self.reference_outputs = self.reference_outputs or self.traces
         self.attributes = self.attributes or [{}] * len(self.traces)
@@ -37,14 +49,19 @@ class TraceAugmenter(BaseModel):
         self._set_nested_list('random_noise_colors', len(self.traces))
         self._set_nested_list('reference_noise_levels', len(self.reference_noise))
 
-        assert len(self.attributes) == len(self.traces)
-        assert len(self.reference_outputs) == len(self.traces)
-        assert len(self.random_noise_levels) == len(self.traces)
-        assert len(self.random_noise_colors) == len(self.traces)
-        assert len(self.reference_noise_levels) == len(self.reference_noise)
+        if not (len(self.attributes) == len(self.traces)):
+            raise ValueError("attributes and traces must have the same length")
+        if not (len(self.reference_outputs) == len(self.traces)):
+            raise ValueError("reference_outputs and traces must have the same length")
+        if not (len(self.random_noise_levels) == len(self.traces)):
+            raise ValueError("random_noise_levels and traces must have the same length")
+        if not (len(self.random_noise_colors) == len(self.traces)):
+            raise ValueError("random_noise_colors and traces must have the same length")
+        if not (len(self.reference_noise_levels) == len(self.reference_noise)):
+            raise ValueError("reference_noise_levels and reference_noise must have the same length")
         if not self.product_levels_and_colors:
-            assert (sum(self._len_of_nested_list(self.random_noise_levels)) ==
-                    sum(self._len_of_nested_list(self.random_noise_colors)))
+            if not (sum(self._len_of_nested_list(self.random_noise_levels)) == sum(self._len_of_nested_list(self.random_noise_colors))):
+                raise ValueError("expected sum(self._len_of_nested_list(self.random_noise_levels)) == sum(self._len_of_nested_list(self.random_noise_colors))")
 
         if self.reference_noise_normalize:
             self.reference_noise = [n_ref / np.std(n_ref) for n_ref in self.reference_noise]
@@ -72,32 +89,27 @@ class TraceAugmenter(BaseModel):
     def __len__(self):
         return self.get_total_iterations
 
-    @staticmethod
-    def generate_noise(shape, level, color):
+    def generate_noise(self, shape, level, color):
+        """Noise of `shape` at `level` times the unit variance: white for colour 0, power-law `1 / f ** color`
+        otherwise, or one colour per trace for an array of colours; drawn from the augmenter's generator."""
         if isinstance(color, (float, int)):
             if color:
-                noise = cn.powerlaw_psd_gaussian(color, shape)
+                noise = powerlaw_psd_gaussian(color, shape, rng=self._rng)
             else:
-                noise = np.random.randn(*shape)
+                noise = self._rng.standard_normal(shape)
         elif isinstance(color, np.ndarray):
             noise = np.zeros(shape)
             for ind in np.ndindex(color.shape):
-                noise[ind] = TraceAugmenter.generate_noise(noise[ind].shape, level, color[ind])
+                noise[ind] = self.generate_noise(noise[ind].shape, level, color[ind])
         else:
-            raise ValueError
+            raise ValueError(f"noise colour must be a number or an array of numbers, got {type(color).__name__}")
 
         return level * noise
 
     def shuffle_dropout(self, traces, output):
-        # if self.shuffle_traces:
-        #     raise NotImplementedError('Shuffling has not been implemented yet')
-        #     shuffle_ind = np.arange(traces.shape[self.shuffle_axis])
-        #     np.random.shuffle(shuffle_ind)
-        #     traces = np.take_along_axis(traces, indices=shuffle_ind, axis=self.shuffle_axis)
-        #     if output.shape[:-1] == traces.shape[:-1]:
-        #         output = np.take_along_axis(output, indices=shuffle_ind, axis=self.shuffle_axis)
+        """Whole traces zeroed at `trace_dropout_rate` (the output untouched), from the augmenter's generator."""
         if self.trace_dropout_rate > 0.0:
-            dropout_c = np.random.choice([0.0, 1.0], size=traces.shape[:-1] + (1,),
+            dropout_c = self._rng.choice([0.0, 1.0], size=traces.shape[:-1] + (1,),
                                          p=[self.trace_dropout_rate, 1 - self.trace_dropout_rate])
             return dropout_c * traces, output
         else:

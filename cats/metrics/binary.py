@@ -10,9 +10,9 @@
 
 import numpy as np
 import numba as nb
-from cats.core.utils import ReshapeArraysDecorator
-from cats.core.association import MatchSequences
-from .linalg import find_word_starting_with
+from cats.common.arrays import ReshapeArraysDecorator
+from cats.stages.association import MatchSequences
+from cats.metrics.linalg import find_word_starting_with
 import re
 from functools import partial
 
@@ -28,7 +28,19 @@ def binary_crossentropy(y_true, y_pred, /, eps=1e-32):
     return bce
 
 
-@nb.njit("f8(i8[:], i8[:], f8)")
+def recall_precision_binary(y_true, y_pred):
+    true_ids = (y_true == 1)
+    det_ids = y_pred[true_ids]
+    TP = det_ids.sum()
+    FN = len(det_ids) - TP
+    FP = y_pred[~true_ids].sum()
+
+    Precision = TP / (TP + FP + _EPS)
+    Recall = TP / (TP + FN + _EPS)
+    return Recall, Precision
+
+
+@nb.njit("f8(i8[:], i8[:], f8)", cache=True)
 def _f_beta_raw(y_true, y_pred, beta):
     true_ids = (y_true == 1)
     det = y_pred[true_ids]
@@ -84,8 +96,7 @@ def true_false_missed_picks(picks_true, picks_pred, max_time_dist=2.5):
     return TP, FP, FN
 
 
-@nb.njit("UniTuple(i8, 3)(f8[:, :], f8[:])",
-         parallel=True, cache=True)
+@nb.njit("UniTuple(i8, 3)(f8[:, :], f8[:])", cache=True)
 def true_false_missed_intervals(pred_intervals, true_picks):
     """ The metric is NOT for tuning, it focuses on recall only,
         because the best result can be easily achieved by a single huge interval
@@ -143,13 +154,13 @@ def binary_metric_func(metric_name):
 
 
 """ Classification labels """
-_FN = -1  # False Negative  (missed event)
-_TP = 1   # True Positive   (detected event)
-_FP = 2   # False Positive  (false alarm)
-_TN = 0   # True Negative   (detected noise)
+_FN = -1  # False Negative (missed event)
+_TP = 1   # True Positive (detected event)
+_FP = 2   # False Positive (false alarm)
+_TN = 0   # True Negative (detected noise)
 
 
-@nb.njit("UniTuple(i8, 3)(i8[:], f8)")
+@nb.njit("UniTuple(i8, 3)(i8[:], f8)", cache=True)
 def _intervalFalseNeg(classes, fn_max):
     n = len(classes)
     fn_count = np.count_nonzero(classes == _FN)
@@ -162,7 +173,7 @@ def _intervalFalseNeg(classes, fn_max):
     return label, fn, tp
 
 
-@nb.njit("UniTuple(i8, 3)(i8[:], i8, i8)")
+@nb.njit("UniTuple(i8, 3)(i8[:], i8, i8)", cache=True)
 def _intervalFalsePos(classes, fp_max, overlap):
     fp_count = np.count_nonzero(classes == _FP)
     if (fp_count > fp_max) or (overlap == 0):
@@ -172,7 +183,7 @@ def _intervalFalsePos(classes, fp_max, overlap):
     return label, fp, tn
 
 
-@nb.njit("UniTuple(i8[:], 2)(b1[:], b1[:], f8, i8)")
+@nb.njit("UniTuple(i8[:], 2)(b1[:], b1[:], f8, i8)", cache=True)
 def _evaluateDetection(y_true, y_pred, fn_max, fp_max):
     c = np.hstack((y_pred * 2 - y_true, np.array([0])))
     N = len(c)
@@ -203,8 +214,9 @@ def _evaluateDetection(y_true, y_pred, fn_max, fp_max):
     return classified, R
 
 
-@nb.njit("UniTuple(i8[:, :], 2)(b1[:, :], b1[:, :], f8, i8)")
+@nb.njit("UniTuple(i8[:, :], 2)(b1[:, :], b1[:, :], f8, i8)", cache=True, parallel=True)
 def _evaluateDetectionN(y_true, y_pred, fn_max, fp_max):
+    """Per-trace detection evaluation, traces in parallel (each writes its own rows)."""
     M, N = y_true.shape
     R = np.empty((M, 4), dtype=np.int64)
     labels = np.empty((M, N), dtype=np.int64)
@@ -217,5 +229,7 @@ def _evaluateDetectionN(y_true, y_pred, fn_max, fp_max):
 
 @ReshapeArraysDecorator(dim=2, input_num=2, methodfunc=False, output_num=2, first_shape=True)
 def EvaluateDetection(y_true, y_pred, /, fn_max, fp_max):
+    if not (fn_max > 0 and fp_max > 0):
+        raise ValueError(f"fn_max and fp_max must be positive, got {fn_max} and {fp_max}")  # the kernel divides by them
     labels, R = _evaluateDetectionN(y_true, y_pred, fn_max, fp_max)
     return labels, R

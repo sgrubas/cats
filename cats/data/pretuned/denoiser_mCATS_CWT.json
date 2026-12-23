@@ -1,0 +1,40 @@
+{
+ "format_version": 1,
+ "cats_version": "0.3.7",
+ "class": "cats.denoising_cwt:CATSDenoiserCWT",
+ "params": {
+  "dt_sec": 0.001,
+  "wavelet_type": {
+   "__tuple__": [
+    "morlet",
+    {
+     "mu": 5
+    }
+   ]
+  },
+  "scales_type": "log-piecewise",
+  "nvoices": 6,
+  "cwt_kwargs": {},
+  "minSNR": 5.800000000000001,
+  "stationary_frame_sec": 50.0,
+  "cluster_size_t_sec": 0.4535244487056375,
+  "cluster_size_scale_octaves": 0.8333333333333334,
+  "cluster_distance_t_sec": 0.011699304198984847,
+  "cluster_distance_scale_octaves": 0.16666666666666666,
+  "bandpass_scale_octaves": {
+   "__tuple__": [
+    0,
+    null
+   ]
+  },
+  "bedate_scale_grouping_octaves": 0.16666666666666666,
+  "date_Q": 0.95,
+  "date_Nmin_percentile": 0.25,
+  "date_original_mode": false,
+  "background_weight": 0.0,
+  "clustering_multitrace": true,
+  "cluster_size_trace": 4,
+  "cluster_distance_trace": 3,
+  "name": "mCATS_CWT"
+ }
+}

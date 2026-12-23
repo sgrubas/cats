@@ -10,6 +10,9 @@ bin-release/
 cats.egg-info/
 /tutorials/.ipynb_checkpoints
 /testing
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
 /build
 /dist
 .idea

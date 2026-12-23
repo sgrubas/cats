@@ -8,7 +8,7 @@ Soon, here will be links to our papers/preprints.
 
 ## Key features of CATS
 - **Versatile**. Any sparse signals in the time-frequency domain can be localized by CATS.
-- **Flexible**. Fast detection with STFT or more accurate denoising with CWT.
+- **Flexible**. Fast detection with STFT or more accurate denoising with CWT or MODWT.
 - **Fast** and **accurate**. Here will be links to our papers showing this.
 - **Comprehensive quality control**. 
   - Autotunable parameters with direct physical interpretation.
@@ -25,8 +25,26 @@ To install the package:
    3. Install: 1) `pip install .` or 2) `pip install -e .` (editable mode)
 3. To update: `pip install -U git+https://github.com/sgrubas/cats.git`
 
+The first `import cats` compiles the numba kernels, which takes one to a few minutes: a message tells the expected time and a progress bar follows the kernels. Later imports load them from the cache in a few seconds. Set the environment variable `CATS_COMPILE_NOTICE=0` to switch the message and the bar off.
+
 ## Dependencies
-The package was tested on Python 3.9. See other dependencies in [requirements.txt](https://github.com/sgrubas/cats/blob/main/requirements.txt).
+The package requires Python 3.11 or later and was tested on Python 3.11, 3.12 and 3.13. See other dependencies in [requirements.txt](https://github.com/sgrubas/cats/blob/main/requirements.txt).
+
+## Upgrading from 0.3
+See [CHANGELOG.md](https://github.com/sgrubas/cats/blob/main/CHANGELOG.md) for what has been fixed and what has changed. Models and results saved as `.pickle` by CATS 0.3 load with `load(path, allow_pickle=True)`; new files are saved as JSON and `.npz`.
+
+# Quick start
+```python
+import cats
+
+data = cats.import_sample_data()                                       # synthetic records of ten stations
+detector = cats.load_pretuned_CATS("detector", dt_sec=data["dt"])
+result = detector.detect(data["data"], full_info="plot")               # keeps the arrays the plots need
+
+result.cluster_catalogs                                                # one row per detected cluster
+result.plot(ind=(0, 5))                                                # the record, its spectrograms and the detections
+detector.describe()                                                    # the parameters, their units and ranges
+```
 
 # Tutorials
 - [Detection of seismic events](https://github.com/sgrubas/cats/blob/main/tutorials/DetectionTutorial.ipynb)

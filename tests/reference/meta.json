@@ -1,0 +1,117 @@
+{
+  "generated": "2026-12-22T02:48:07+00:00",
+  "python": "3.13.18",
+  "system": "Linux",
+  "numba_threads": 4,
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "numba": "0.68.1",
+    "pandas": "3.1.2",
+    "obspy": "1.5.2",
+    "ssqueezepy": "0.6.6",
+    "cats": "0.4.0"
+  },
+  "sha256": {
+    "SampleDataset.zip": "d7ded4d5e9fad8a83e8efffaa6be6352e00d9416de0a2a4db08da5f33caa2396",
+    "detector_CATS.json": "e021b21d6b311b1dfb323ebb74ccf73db98d649b8c5d2a8967bada0e740d5c88",
+    "denoiser_CATS.json": "c1d45944058c618e50ce32a78efcb5b2d1d9315bea299fe0f9d7ad6b1b066a2b",
+    "denoiser_CATS_CWT.json": "33542a8af2c06396a9666b5fb0913eb1c442c5f96f0ef2e582271e43e98f4fa8"
+  },
+  "dt_sec": 0.0019536512170723573,
+  "data_shape": [
+    3,
+    10,
+    70000
+  ],
+  "stft_hop_len": 145,
+  "stft_window_len": 524,
+  "windows_samples": [
+    [
+      4188,
+      11326
+    ],
+    [
+      24199,
+      28726
+    ],
+    [
+      61754,
+      66282
+    ]
+  ],
+  "window_traces": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      9
+    ]
+  ],
+  "block_len": 700,
+  "stages": [
+    "Total",
+    "STFT",
+    "B-E-DATE trimming",
+    "Clustering",
+    "Cluster catalog",
+    "Projecting intervals"
+  ],
+  "phases": {
+    "data": "x[0, :1]",
+    "separators": {
+      "2d": {
+        "dt_sec": 0.2832794264754918,
+        "on_distribution_name": "spectrogram_SNR",
+        "time_dist_len": 1,
+        "freq_dist_len": 7,
+        "freq_dist_octaves": 0.0,
+        "min_prominence": 8.3,
+        "max_num_phases": null,
+        "min_num_phases": 1,
+        "period_estimator": "frequency",
+        "num_periods_smooth": 1.0,
+        "density_estimator": false,
+        "norm_func": null,
+        "infer_params_from_cats": [
+          "min_prominence",
+          "time_dist_len",
+          "freq_dist_len",
+          "freq_dist_octaves"
+        ]
+      },
+      "1d": {
+        "dt_sec": 0.2832794264754918,
+        "on_distribution_name": "spectrogram_SNR",
+        "time_dist_len": 1,
+        "freq_dist_len": 7,
+        "freq_dist_octaves": 0.0,
+        "min_prominence": 8.3,
+        "max_num_phases": null,
+        "min_num_phases": 1,
+        "period_estimator": "frequency",
+        "num_periods_smooth": 1.0,
+        "density_estimator": "rel_mean",
+        "norm_func": null,
+        "infer_params_from_cats": [
+          "min_prominence",
+          "time_dist_len",
+          "freq_dist_len",
+          "freq_dist_octaves"
+        ]
+      }
+    }
+  },
+  "rtol": {
+    "A": 0.0,
+    "B": 1e-06,
+    "C": 0.0001,
+    "D": 0.001
+  }
+}

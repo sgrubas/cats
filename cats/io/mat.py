@@ -1,11 +1,6 @@
-"""
-    Implements read and write functions for `.mat` files:
-        - read_mat
-        - write_mat
-    For header documentation see `cats.io.mat.HDRC_FIELDS_INFO`
-"""
+"""Reading and writing `.mat` files (`read_mat`, `write_mat`); the header fields are documented in `HDRC_FIELDS_INFO`."""
 
-from scipy.io import savemat, loadmat
+from scipy.io import loadmat, savemat
 
 
 HDRC_FIELDS_INFO = {
@@ -72,18 +67,9 @@ HDRC_FIELDS_INFO = {
 }
 
 
+
 def write_mat(path, mat_dict, compress=True):
-    """
-        Saves the mat file as `.mat`.
-
-        Arguments:
-            path : str / file-like object : filepath name
-            mat_dict: dictionary containing `data` and `hdrc`.
-                    For `hdrc` documentation see `cats.io.mat.HDRC_FIELDS_INFO`
-            compress: boolean : whether to compress matrix data
-
-    """
-
+    """Writes a dictionary with `data` and `hdrc` (fields: `HDRC_FIELDS_INFO`) as `.mat`, compressed by default."""
     savemat(path, mat_dict, do_compression=compress)
 
 

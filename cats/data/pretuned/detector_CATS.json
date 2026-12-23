@@ -1,0 +1,37 @@
+{
+ "format_version": 1,
+ "cats_version": "0.3.7",
+ "class": "cats.detection:CATSDetector",
+ "params": {
+  "dt_sec": 0.001,
+  "stft_window_type": "hann",
+  "stft_window_sec": 1.0230000000000001,
+  "stft_overlap": 0.7250000000000001,
+  "minSNR": 8.3,
+  "stationary_frame_sec": 300.048,
+  "cluster_size_t_sec": 0.48551250345112457,
+  "cluster_size_f_Hz": 15.054593525037527,
+  "cluster_distance_t_sec": 0.31599488791192465,
+  "cluster_distance_f_Hz": 3.280902522364594,
+  "freq_bandpass_Hz": {
+   "__tuple__": [
+    0.0,
+    500.0
+   ]
+  },
+  "stft_backend": "ssqueezepy",
+  "stft_nfft": 1024,
+  "bedate_freq_grouping_Hz": 0.9765625,
+  "bedate_freq_grouping_octaves": 0.0,
+  "date_Q": 0.95,
+  "date_Nmin_percentile": 0.25,
+  "date_original_mode": false,
+  "cluster_size_f_octaves": 0.0,
+  "cluster_distance_f_octaves": 0.0,
+  "clustering_multitrace": false,
+  "cluster_size_trace": 1,
+  "cluster_distance_trace": 1,
+  "aggr_clustering_axis": 0,
+  "name": "CATS"
+ }
+}
